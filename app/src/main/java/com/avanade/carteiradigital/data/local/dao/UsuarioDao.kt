@@ -1,3 +1,4 @@
+
 package com.avanade.carteiradigital.data.local.dao
 
 import androidx.room.Dao
@@ -12,18 +13,33 @@ interface UsuarioDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun criarUsuario(usuario: UsuarioEntity)
 
-    @Query("SELECT * FROM usuarios WHERE email = :email LIMIT 1")
+    @Query("""
+        SELECT * FROM usuarios
+        WHERE email = :email
+        LIMIT 1
+    """)
     suspend fun buscarUsuarioPorEmail(email: String): UsuarioEntity?
 
     @Query("""
         SELECT * FROM usuarios
-        WHERE email = :email AND senha = :senha
+        WHERE id = :id
+        LIMIT 1
+    """)
+    suspend fun getUsuarioPorId(id: String): UsuarioEntity?
+
+    @Query("""
+        SELECT * FROM usuarios
+        WHERE email = :email AND senha_hash = :senha
     """)
     suspend fun login(
         email: String,
         senha: String
     ): UsuarioEntity?
 
-    @Query("SELECT * FROM usuarios WHERE id = :id")
-    suspend fun getUsuarioPorId(id: String): UsuarioEntity?
+    @Query("""
+        UPDATE usuarios
+        SET onboarding_concluido = 1
+        WHERE id = :usuarioId
+    """)
+    suspend fun concluirOnboarding(usuarioId: String)
 }

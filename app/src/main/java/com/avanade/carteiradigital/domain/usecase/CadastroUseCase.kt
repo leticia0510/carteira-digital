@@ -1,7 +1,9 @@
+
 package com.avanade.carteiradigital.domain.usecase
 
 import com.avanade.carteiradigital.domain.model.Usuario
 import com.avanade.carteiradigital.domain.repository.UsuarioRepository
+import java.util.UUID
 
 class CadastroUseCase(
     private val repository: UsuarioRepository
@@ -10,13 +12,13 @@ class CadastroUseCase(
     suspend operator fun invoke(
         nome: String,
         email: String,
-        senha: String
+        senhaHash: String
     ) {
         val usuario = Usuario(
-            id = java.util.UUID.randomUUID().toString(),
+            id = UUID.randomUUID().toString(),
             nome = nome,
             email = email,
-            senha = senha
+            senhaHash = senhaHash
         )
 
         repository.criarUsuario(usuario)

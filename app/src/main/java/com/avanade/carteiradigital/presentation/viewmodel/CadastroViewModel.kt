@@ -150,7 +150,7 @@ class CadastroViewModel(
                 cadastroUseCase(
                     nome = state.nome.trim(),
                     email = state.email.trim(),
-                    senha = state.senha
+                    senhaHash = state.senha
                 )
 
                 _uiState.update {
