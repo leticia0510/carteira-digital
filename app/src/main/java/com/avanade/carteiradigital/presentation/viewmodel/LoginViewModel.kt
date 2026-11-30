@@ -52,6 +52,10 @@ class LoginViewModel(
                 sendEffect(LoginEffect.NavigateToCadastro)
             }
 
+            is LoginIntent.SplashClicked -> {
+                sendEffect(LoginEffect.NavigateToSplash)
+            }
+
             is LoginIntent.ErrorShown -> {
                 _uiState.update {
                     it.copy(erro = null)

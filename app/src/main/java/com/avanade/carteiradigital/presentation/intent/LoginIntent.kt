@@ -10,6 +10,8 @@ sealed interface LoginIntent {
     data object EsqueceuSenhaClicked : LoginIntent
     data object CadastroClicked : LoginIntent
 
+    data object SplashClicked : LoginIntent
+
     data object ErrorShown : LoginIntent
     data object LoginSuccessHandled : LoginIntent
 }

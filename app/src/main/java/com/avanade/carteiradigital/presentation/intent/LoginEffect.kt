@@ -6,4 +6,6 @@ sealed interface LoginEffect {
 
     data object NavigateToRecuperarSenha : LoginEffect
 
+    data object NavigateToSplash : LoginEffect
+
 }

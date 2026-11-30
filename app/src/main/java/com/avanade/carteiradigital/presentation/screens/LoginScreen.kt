@@ -79,6 +79,10 @@ fun LoginScreen(
                 LoginEffect.NavigateToRecuperarSenha -> {
                     navController.navigate(Screen.RecuperarSenha)
                 }
+
+                LoginEffect.NavigateToSplash -> {
+                    navController.navigate(Screen.Splash)
+                }
             }
         }
     }
@@ -109,7 +113,13 @@ fun LoginScreen(
     ) {
         item {
             Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_large)))
-            CabecalhoLogin()
+            CabecalhoLogin(
+                linkParaSplash = {
+                    loginViewModel.onIntent(
+                        LoginIntent.SplashClicked
+                    )
+                }
+            )
         }
         item {
             Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_extra_large)))
@@ -177,11 +187,17 @@ fun LoginScreen(
 }
 
 @Composable
-fun CabecalhoLogin() {
+fun CabecalhoLogin(
+    linkParaSplash: () -> Unit
+) {
     Column() {
         Icon(
             imageVector = Icons.Default.ArrowBackIosNew,
             contentDescription = "Voltar",
+            modifier = Modifier
+                .clickable(
+                    onClick = linkParaSplash
+                )
         )
         Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_extra_large)))
         Text(

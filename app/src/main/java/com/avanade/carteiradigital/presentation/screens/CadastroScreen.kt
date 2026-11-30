@@ -56,7 +56,9 @@ import com.avanade.carteiradigital.presentation.intent.CadastroIntent
 import com.avanade.carteiradigital.presentation.uistate.CadastroUiState
 import com.avanade.carteiradigital.presentation.viewmodel.CadastroViewModel
 import com.avanade.carteiradigital.ui.theme.Branco
+import com.avanade.carteiradigital.ui.theme.Cinza
 import com.avanade.carteiradigital.ui.theme.CinzaAzulado
+import com.avanade.carteiradigital.ui.theme.Verde
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -205,7 +207,7 @@ fun CadastroUsuario(
         }
     )
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
 
     InputPadrao(
         label = stringResource(R.string.email),
@@ -217,7 +219,7 @@ fun CadastroUsuario(
         }
     )
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
 
     InputPadrao(
         label = stringResource(R.string.senha),
@@ -229,40 +231,31 @@ fun CadastroUsuario(
         }
     )
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_small)))
 
     Column {
-
-        CheckSenha(
-            texto = stringResource(R.string.letra_maiuscula),
-            valido = uiState.senhaTemMaiuscula
-        )
-
-        CheckSenha(
-            texto = stringResource(R.string.letra_minuscula),
-            valido = uiState.senhaTemMinuscula
-        )
-
-        CheckSenha(
-            texto = stringResource(R.string.numero),
-            valido = uiState.senhaTemNumero
-        )
-
-        CheckSenha(
-            texto = stringResource(R.string.caractere_especial),
-            valido = uiState.senhaTemCaractereEspecial
-        )
+        listOf(
+            stringResource(R.string.letra_maiuscula) to uiState.senhaTemMaiuscula,
+            stringResource(R.string.letra_minuscula) to uiState.senhaTemMinuscula,
+            stringResource(R.string.numero) to uiState.senhaTemNumero,
+            stringResource(R.string.caractere_especial) to uiState.senhaTemCaractereEspecial
+        ).forEach { (texto, valido) ->
+            CheckSenha(
+                texto = texto,
+                valido = valido
+            )
+        }
     }
 
     uiState.erro?.let {
         Text(
             text = it,
             color = Color.Red,
-            modifier = Modifier.padding(vertical = 8.dp)
+            modifier = Modifier.padding(vertical = dimensionResource(id = R.dimen.spacing_small))
         )
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.spacing_medium)))
 
     BotaoLaranja(
         onClick = {
@@ -284,21 +277,21 @@ fun CheckSenha(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(vertical = 4.dp)
+        modifier = Modifier.padding(vertical = dimensionResource(id = R.dimen.spacing_small))
     ) {
 
         Icon(
             imageVector = Icons.Default.Check,
             contentDescription = null,
-            tint = if (valido) Color(0xFF008000) else Color.Gray,
-            modifier = Modifier.size(24.dp)
+            tint = if (valido) Verde else Cinza,
+            modifier = Modifier.size(dimensionResource(id = R.dimen.icon_size_medium))
         )
 
         Text(
             text = texto,
-            fontSize = 14.sp,
-            modifier = Modifier.padding(start = 8.dp),
-            color = if (valido) Color(0xFF008000) else Color.Gray
+            fontSize = dimensionResource(id = R.dimen.text_size_medium).value.sp,
+            modifier = Modifier.padding(start = dimensionResource(id = R.dimen.spacing_small)),
+            color = if (valido) Verde  else Cinza
         )
     }
 }
