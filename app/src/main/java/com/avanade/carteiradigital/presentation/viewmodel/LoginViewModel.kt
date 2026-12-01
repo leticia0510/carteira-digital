@@ -2,6 +2,7 @@ package com.avanade.carteiradigital.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.avanade.carteiradigital.data.local.UserSession
 import com.avanade.carteiradigital.domain.usecase.LoginUseCase
 import com.avanade.carteiradigital.presentation.effect.LoginEffect
 import com.avanade.carteiradigital.presentation.intent.LoginIntent
@@ -15,7 +16,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class LoginViewModel(
-    private val loginUseCase: LoginUseCase
+    private val loginUseCase: LoginUseCase,
+    private val userSession: UserSession
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -105,7 +107,9 @@ class LoginViewModel(
                     senha = state.senha
                 )
 
-                if(usuario != null){
+                if (usuario != null) {
+
+                    userSession.salvarUsuarioId(usuario.id)
                     _uiState.update {
                         it.copy(
                             isLoading = false,
@@ -120,6 +124,7 @@ class LoginViewModel(
                         )
                     }
                 }
+
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(

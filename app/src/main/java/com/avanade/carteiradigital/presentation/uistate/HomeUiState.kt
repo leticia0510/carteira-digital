@@ -1,0 +1,23 @@
+package com.avanade.carteiradigital.presentation.uistate
+
+data class HomeUiState(
+
+    val nomeUsuario: String = "",
+    val saldo: Long = 0L,
+    val saldoVisivel: Boolean = true,
+    val transacoes: List<HomeTransacaoUiState> = emptyList(),
+    val isLoading: Boolean = false,
+    val erro: String? = null
+
+)
+
+data class HomeTransacaoUiState(
+
+    val image: Int,
+    val description: String,
+    val name: String,
+    val date: String,
+    val hour: String,
+    val value: String
+
+)

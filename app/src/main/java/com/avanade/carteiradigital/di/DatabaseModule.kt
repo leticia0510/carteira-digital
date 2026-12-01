@@ -19,4 +19,15 @@ val databaseModule = module {
     single {
         get<AppDatabase>().usuarioDao()
     }
+
+    single {
+        get<AppDatabase>().contaDao()
+    }
+    single {
+        get<AppDatabase>().transacaoDao()
+    }
+    single {
+        get<AppDatabase>().categoriaDao()
+    }
+
 }
