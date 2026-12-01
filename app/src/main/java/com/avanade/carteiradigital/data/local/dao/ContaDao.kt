@@ -6,7 +6,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import com.avanade.carteiradigital.data.local.entity.ContaEntity
-import com.avanade.carteiradigital.data.local.relation.ContaComTransacoes
+import com.avanade.carteiradigital.data.local.entity.ContaComTransacoes
 
 @Dao
 interface ContaDao {
