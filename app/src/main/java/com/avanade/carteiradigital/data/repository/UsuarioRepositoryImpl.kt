@@ -3,6 +3,7 @@ package com.avanade.carteiradigital.data.repository
 
 import com.avanade.carteiradigital.data.local.dao.UsuarioDao
 import com.avanade.carteiradigital.data.local.entity.UsuarioEntity
+import com.avanade.carteiradigital.data.local.mapper.toDomain
 import com.avanade.carteiradigital.domain.model.Usuario
 import com.avanade.carteiradigital.domain.repository.UsuarioRepository
 
@@ -33,12 +34,4 @@ class UsuarioRepositoryImpl(
     override suspend fun getUsuarioPorId(id: String): Usuario? {
         return usuarioDao.getUsuarioPorId(id)?.toDomain()
     }
-
-    private fun UsuarioEntity.toDomain() = Usuario(
-        id = id,
-        nome = nome,
-        email = email,
-        senhaHash = senha_hash,
-        onboardingConcluido = onboarding_concluido
-    )
 }

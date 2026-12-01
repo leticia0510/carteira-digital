@@ -1,4 +1,3 @@
-
 package com.avanade.carteiradigital.domain.model
 
 data class Usuario(
