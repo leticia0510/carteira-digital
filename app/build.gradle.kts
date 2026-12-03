@@ -79,6 +79,8 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.navigation.runtime.ktx)
 
+    implementation(libs.androidx.datastore.preferences)
+
     implementation(libs.koin.android)
     implementation(libs.koin.compose)
 
