@@ -326,14 +326,14 @@ fun CabecalhoHome(
 
 @Composable
 fun BoxSaldo(
-    saldo: Long,
+    saldo: Double,
     saldoVisivel: Boolean,
     onSaldoClick: () -> Unit
 ) {
 
     val saldoFormatado = NumberFormat.getCurrencyInstance(
         Locale("pt", "BR")
-    ).format(saldo / 100.0)
+    ).format(saldo)
 
     Box(
         modifier = Modifier

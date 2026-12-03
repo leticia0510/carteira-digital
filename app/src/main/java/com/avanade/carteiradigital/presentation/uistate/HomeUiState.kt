@@ -3,7 +3,7 @@ package com.avanade.carteiradigital.presentation.uistate
 data class HomeUiState(
 
     val nomeUsuario: String = "",
-    val saldo: Long = 0L,
+    val saldo: Double = 0.0,
     val saldoVisivel: Boolean = true,
     val transacoes: List<HomeTransacaoUiState> = emptyList(),
     val isLoading: Boolean = false,

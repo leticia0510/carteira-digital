@@ -19,6 +19,7 @@ import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
 
 class HomeViewModel(
     private val carregarHomeUseCase: CarregarHomeUseCase,
@@ -69,17 +70,14 @@ class HomeViewModel(
     }
 
     private fun carregarHome() {
-
         viewModelScope.launch {
-
-            _uiState.update {
-                it.copy(
-                    isLoading = true,
-                    erro = null
-                )
-            }
-
             try {
+                _uiState.update {
+                    it.copy(
+                        isLoading = true,
+                        erro = null
+                    )
+                }
 
                 val usuarioId = userSession.buscarUsuarioId()
                     ?: throw IllegalStateException(
@@ -119,15 +117,16 @@ class HomeViewModel(
                 _uiState.update {
                     it.copy(
                         nomeUsuario = resultado.nomeUsuario,
-                        saldo = resultado.saldo,
+                        saldo = resultado.saldo.toDouble(),
                         transacoes = transacoes,
                         isLoading = false,
                         erro = null
                     )
                 }
 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-
                 _uiState.update {
                     it.copy(
                         isLoading = false,

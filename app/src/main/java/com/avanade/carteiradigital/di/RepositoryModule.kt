@@ -31,7 +31,6 @@ val repositoryModule = module {
 
     single<TransacaoRepository> {
         TransacaoRepositoryImpl(
-            get(),
             get()
         )
     }

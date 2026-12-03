@@ -32,7 +32,6 @@ data class TransferenciaEntity(
 
     val transacao_id: String,
     val favorecido_id: String,
-
     val tipo: String,
     val status: String
 )
