@@ -70,6 +70,6 @@ interface TransacaoDao {
     WHERE t.conta_id = :contaId
 """)
     suspend fun listarTransacoesComCategoria(
-        contaId: String
+        contaId: Long
     ): List<TransacaoComCategoriaDto>
 }

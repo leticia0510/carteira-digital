@@ -10,7 +10,7 @@ class TransacaoRepositoryImpl(
 ) : TransacaoRepository {
 
     override suspend fun listarTransacoes(
-        contaId: String
+        contaId: Long
     ): List<HomeTransacao> {
 
         return transacaoDao

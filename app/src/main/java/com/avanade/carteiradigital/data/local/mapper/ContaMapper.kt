@@ -6,7 +6,18 @@ import com.avanade.carteiradigital.domain.model.Conta
 fun ContaEntity.toDomain(): Conta {
     return Conta(
         id = id,
-        usuario_id = usuario_id,
+        usuarioId = usuarioId,
+        agencia = agencia,
+        numero = numero,
+        saldo = saldo,
+        status = status
+    )
+}
+
+fun Conta.toEntity(): ContaEntity {
+    return ContaEntity(
+        id = id,
+        usuarioId = usuarioId,
         agencia = agencia,
         numero = numero,
         saldo = saldo,

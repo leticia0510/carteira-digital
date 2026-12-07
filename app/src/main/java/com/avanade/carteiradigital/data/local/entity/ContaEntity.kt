@@ -11,21 +11,21 @@ import androidx.room.Index
         ForeignKey(
             entity = UsuarioEntity::class,
             parentColumns = ["id"],
-            childColumns = ["usuario_id"],
+            childColumns = ["usuarioId"],
             onDelete = ForeignKey.CASCADE
         )
     ],
     indices = [
-        Index(value = ["usuario_id"], unique = true)
+        Index(value = ["usuarioId"], unique = true)
     ]
 )
 data class ContaEntity(
-    @PrimaryKey
-    val id: String,
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0L,
 
-    val usuario_id: String,
+    val usuarioId: Long,
     val agencia: String,
-    val numero: String,
-    val saldo: Long,
-    val status: String
+    val numero: String = "",
+    val saldo: Long = 0L,
+    val status: String = "ATIVA"
 )

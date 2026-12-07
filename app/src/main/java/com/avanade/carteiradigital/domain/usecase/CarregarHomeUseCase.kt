@@ -12,7 +12,7 @@ class CarregarHomeUseCase(
 ) {
 
     suspend operator fun invoke(
-        usuarioId: String
+        usuarioId: Long
     ): Home {
 
         val usuario = usuarioRepository.getUsuarioPorId(

@@ -5,6 +5,6 @@ import com.avanade.carteiradigital.domain.model.HomeTransacao
 interface TransacaoRepository {
 
     suspend fun listarTransacoes(
-        contaId: String
+        contaId: Long
     ): List<HomeTransacao>
 }

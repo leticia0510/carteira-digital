@@ -15,7 +15,6 @@ class CadastroUseCase(
         senhaHash: String
     ) {
         val usuario = Usuario(
-            id = UUID.randomUUID().toString(),
             nome = nome,
             email = email,
             senhaHash = senhaHash

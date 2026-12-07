@@ -15,6 +15,7 @@ val repositoryModule = module {
 
     single<UsuarioRepository> {
         UsuarioRepositoryImpl(
+            get(),
             get()
         )
     }

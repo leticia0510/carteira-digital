@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.avanade.carteiradigital.R
 import com.avanade.carteiradigital.Screen
 import com.avanade.carteiradigital.presentation.component.CardTransacao
@@ -291,7 +292,7 @@ fun CabecalhoHome(
     ) {
 
         Image(
-            painter = painterResource(id = R.drawable.foto_perfil_f),
+            painter = painterResource(id = R.drawable.user),
             contentDescription = null,
             modifier = Modifier
                 .padding(
@@ -381,11 +382,15 @@ fun BoxSaldo(
             }
 
             Image(
-                painter = painterResource(id = R.drawable.mostrar_senha),
+                painter = if (saldoVisivel) {
+                    painterResource(id = R.drawable.esconder_senha)
+                } else {
+                    painterResource(id = R.drawable.mostrar_senha)
+                },
                 contentDescription = "Mostrar ou ocultar saldo",
                 modifier = Modifier
                     .padding(
-                        start = dimensionResource(id = R.dimen.spacing_medium)
+                        start = dimensionResource(id = R.dimen.spacing_large)
                     )
                     .size(
                         dimensionResource(id = R.dimen.icon_size_large)
@@ -396,12 +401,3 @@ fun BoxSaldo(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun HomeScreenPreview() {
-
-    HomeConteudo(
-        uiState = HomeUiState(),
-        onIntent = {}
-    )
-}

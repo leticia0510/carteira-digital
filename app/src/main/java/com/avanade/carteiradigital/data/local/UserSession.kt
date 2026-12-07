@@ -2,6 +2,7 @@ package com.avanade.carteiradigital.data.local
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
@@ -15,17 +16,17 @@ class UserSession(
 ) {
 
     companion object {
-        private val USER_ID = stringPreferencesKey("user_id")
+        private val USER_ID = longPreferencesKey("user_id")
     }
 
-    suspend fun salvarUsuarioId(usuarioId: String) {
+    suspend fun salvarUsuarioId(usuarioId: Long) {
 
         context.dataStore.edit { preferences ->
             preferences[USER_ID] = usuarioId
         }
     }
 
-    suspend fun buscarUsuarioId(): String? {
+    suspend fun buscarUsuarioId(): Long? {
 
         val preferences = context.dataStore.data.first()
 
