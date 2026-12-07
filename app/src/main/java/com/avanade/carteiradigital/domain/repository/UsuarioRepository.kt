@@ -10,5 +10,5 @@ interface UsuarioRepository {
 
     suspend fun login(email: String, senha: String): Usuario?
 
-    suspend fun getUsuarioPorId(id: String): Usuario?
+    suspend fun getUsuarioPorId(id: Long): Usuario?
 }

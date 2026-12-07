@@ -15,6 +15,8 @@ room = "2.8.4"
 
 ksp = "2.3.13"
 
+datastorePreferences = "1.1.7"
+
 kotlinSerialization = "1.7.3" #2.0.21
 navigationCompose = "2.10.1"
 runtime = "1.12.1"
@@ -53,6 +55,8 @@ androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = 
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-room-paging = { group = "androidx.room", name = "room-paging", version.ref = "room" }
 androidx-navigation-runtime-ktx = { group = "androidx.navigation", name = "navigation-runtime-ktx", version.ref = "navigationRuntimeKtx" }
+
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastorePreferences" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -5,6 +5,15 @@ import androidx.room.Insert
 import androidx.room.Query
 import com.avanade.carteiradigital.data.local.entity.TransacaoEntity
 
+data class TransacaoComCategoriaDto(
+    val id: String,
+    val tipo: String,
+    val valor: Long,
+    val descricao: String,
+    val data_hora: Long,
+    val categoriaNome: String?,
+    val categoriaIcone: String?
+)
 @Dao
 interface TransacaoDao {
 
@@ -45,4 +54,22 @@ interface TransacaoDao {
         contaId: String,
         tipo: String
     ): Long?
+
+    @Query("""
+    SELECT
+        t.id AS id,
+        t.tipo AS tipo,
+        t.valor AS valor,
+        t.descricao AS descricao,
+        t.data_hora AS data_hora,
+        c.nome AS categoriaNome,
+        c.icone AS categoriaIcone
+    FROM transacoes AS t
+    LEFT JOIN categorias AS c
+        ON t.categoria_id = c.id
+    WHERE t.conta_id = :contaId
+""")
+    suspend fun listarTransacoesComCategoria(
+        contaId: Long
+    ): List<TransacaoComCategoriaDto>
 }

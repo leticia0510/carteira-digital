@@ -34,7 +34,7 @@ data class TransacaoEntity(
     val categoria_id: String,
 
     val tipo: String,
-    val valor: Long,
+    val valor: Double,
     val descricao: String,
     val data_hora: Long
 )

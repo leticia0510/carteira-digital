@@ -11,7 +11,7 @@ import com.avanade.carteiradigital.data.local.entity.UsuarioEntity
 interface UsuarioDao {
 
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    suspend fun criarUsuario(usuario: UsuarioEntity)
+    suspend fun criarUsuario(usuario: UsuarioEntity): Long
 
     @Query("""
         SELECT * FROM usuarios
@@ -25,7 +25,7 @@ interface UsuarioDao {
         WHERE id = :id
         LIMIT 1
     """)
-    suspend fun getUsuarioPorId(id: String): UsuarioEntity?
+    suspend fun getUsuarioPorId(id: Long): UsuarioEntity?
 
     @Query("""
         SELECT * FROM usuarios
@@ -41,5 +41,5 @@ interface UsuarioDao {
         SET onboarding_concluido = 1
         WHERE id = :usuarioId
     """)
-    suspend fun concluirOnboarding(usuarioId: String)
+    suspend fun concluirOnboarding(usuarioId: Long)
 }

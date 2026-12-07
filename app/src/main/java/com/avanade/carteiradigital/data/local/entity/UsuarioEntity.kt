@@ -8,8 +8,8 @@ import androidx.room.PrimaryKey
     tableName = "usuarios"
 )
 data class UsuarioEntity(
-    @PrimaryKey
-    val id: String,
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0L,
     val nome: String,
     val email: String,
     val senha_hash: String,
