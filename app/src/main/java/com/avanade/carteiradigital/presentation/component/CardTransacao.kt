@@ -31,7 +31,7 @@ fun CardTransacao(
     nomeServico: String,
     data: String,
     hora: String,
-    valor: String
+    valor: Double
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,

@@ -8,8 +8,8 @@ fun UsuarioEntity.toDomain(): Usuario {
         id = id,
         nome = nome,
         email = email,
-        senhaHash = senha_hash,
-        onboardingConcluido = onboarding_concluido
+        senhaHash = senhaHash,
+        onboardingConcluido = onboardingConcluido
     )
 }
 
@@ -18,7 +18,7 @@ fun Usuario.toEntity(): UsuarioEntity {
         id = id,
         nome = nome,
         email = email,
-        senha_hash = senhaHash,
-        onboarding_concluido = onboardingConcluido
+        senhaHash = senhaHash,
+        onboardingConcluido = onboardingConcluido
     )
 }

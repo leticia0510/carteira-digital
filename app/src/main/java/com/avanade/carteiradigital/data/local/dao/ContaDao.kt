@@ -16,7 +16,7 @@ interface ContaDao {
 
     @Query("""
         SELECT * FROM contas
-        WHERE usuarioId = :usuarioId
+        WHERE usuario_id = :usuarioId
         LIMIT 1
     """)
     suspend fun buscarContaPorUsuario(usuarioId: Long): ContaEntity?

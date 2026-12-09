@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -30,11 +31,16 @@ data class TransacaoEntity(
     @PrimaryKey
     val id: String,
 
-    val conta_id: String,
-    val categoria_id: String,
+    @ColumnInfo(name = "conta_id")
+    val contaId: Long,
+
+    @ColumnInfo(name = "categoria_id")
+    val categoriaId: String,
 
     val tipo: String,
     val valor: Double,
     val descricao: String,
-    val data_hora: Long
+
+    @ColumnInfo(name = "data_hora")
+    val dataHora: Long
 )

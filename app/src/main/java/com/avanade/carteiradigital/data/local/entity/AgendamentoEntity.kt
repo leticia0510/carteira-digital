@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -30,11 +31,17 @@ data class AgendamentoEntity(
     @PrimaryKey
     val id: String,
 
-    val conta_id: String,
-    val favorecido_id: String?,
+    @ColumnInfo(name = "conta_id")
+    val contaId: Long,
+
+    @ColumnInfo(name = "favorecido_id")
+    val favorecidoId: String?,
 
     val valor: Long,
-    val data_execucao: Long,
+
+    @ColumnInfo(name = "data_execucao")
+    val dataExecucao: Long,
+
     val recorrencia: String?,
     val status: String
 )

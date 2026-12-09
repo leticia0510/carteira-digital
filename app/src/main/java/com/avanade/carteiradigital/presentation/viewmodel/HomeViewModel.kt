@@ -19,6 +19,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
@@ -121,17 +124,15 @@ class HomeViewModel(
 
                     Log.d(TAG, "Mapeando transação: ${transacao.descricao}")
 
-                    val data = Date(transacao.dataHora)
+                    val formatterData = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
-                    val dataFormatada = SimpleDateFormat(
-                        "dd/MM/yyyy",
-                        Locale("pt", "BR")
-                    ).format(data)
+                    val formatterHora = DateTimeFormatter.ofPattern("HH:mm")
 
-                    val horaFormatada = SimpleDateFormat(
-                        "HH:mm",
-                        Locale("pt", "BR")
-                    ).format(data)
+                    val dataHora = Instant.ofEpochMilli(transacao.dataHora)
+                        .atZone(ZoneId.systemDefault())
+
+                    val dataFormatada = dataHora.format(formatterData)
+                    val horaFormatada = dataHora.format(formatterHora)
 
                     HomeTransacaoUiState(
                         image = R.drawable.transacao,
@@ -139,9 +140,7 @@ class HomeViewModel(
                         name = transacao.categoriaNome,
                         date = dataFormatada,
                         hour = horaFormatada,
-                        value = NumberFormat.getCurrencyInstance(
-                            Locale("pt", "BR")
-                        ).format(transacao.valor / 100.0)
+                        value = transacao.valor
                     )
                 }
 

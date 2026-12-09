@@ -11,7 +11,7 @@ class ContaUseCase(
         usuarioId: Long,
         agencia: String,
         numero: String,
-        saldo: Long,
+        saldo: Double,
         status: String
     ) {
 

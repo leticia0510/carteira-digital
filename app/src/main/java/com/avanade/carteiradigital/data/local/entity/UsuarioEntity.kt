@@ -1,6 +1,7 @@
 
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -12,6 +13,11 @@ data class UsuarioEntity(
     val id: Long = 0L,
     val nome: String,
     val email: String,
-    val senha_hash: String,
-    val onboarding_concluido: Boolean = false
+
+    @ColumnInfo(name = "senha_hash")
+    val senhaHash: String,
+
+
+    @ColumnInfo(name = "onboarding_concluido")
+    val onboardingConcluido: Boolean = false
 )

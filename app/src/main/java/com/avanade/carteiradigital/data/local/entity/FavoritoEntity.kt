@@ -1,6 +1,7 @@
 
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -22,9 +23,14 @@ data class FavoritoEntity(
     @PrimaryKey
     val id: String,
 
-    val conta_id: String,
+    @ColumnInfo(name = "conta_id")
+    val contaId: Long,
+
     val nome: String,
     val banco: String,
-    val chave_pix: String,
+
+    @ColumnInfo(name = "chave_pix")
+    val chavePix: String,
+
     val apelido: String
 )

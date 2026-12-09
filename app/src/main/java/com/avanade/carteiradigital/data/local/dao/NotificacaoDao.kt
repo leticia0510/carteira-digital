@@ -15,7 +15,7 @@ interface NotificacaoDao {
         ORDER BY criada_em DESC
     """)
     suspend fun listarNotificacoes(
-        usuarioId: String
+        usuarioId: Long
     ): List<NotificacaoEntity>
 
     @Query("""
@@ -30,5 +30,5 @@ interface NotificacaoDao {
         WHERE usuario_id = :usuarioId
         AND lida = 0
     """)
-    suspend fun contarNaoLidas(usuarioId: String): Int
+    suspend fun contarNaoLidas(usuarioId: Long): Int
 }

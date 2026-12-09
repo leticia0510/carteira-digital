@@ -8,9 +8,9 @@ import com.avanade.carteiradigital.data.local.entity.TransacaoEntity
 data class TransacaoComCategoriaDto(
     val id: String,
     val tipo: String,
-    val valor: Long,
+    val valor: Double,
     val descricao: String,
-    val data_hora: Long,
+    val dataHora: Long,
     val categoriaNome: String?,
     val categoriaIcone: String?
 )
@@ -25,7 +25,7 @@ interface TransacaoDao {
         WHERE conta_id = :contaId
         ORDER BY data_hora DESC
     """)
-    suspend fun listarTransacoes(contaId: String): List<TransacaoEntity>
+    suspend fun listarTransacoes(contaId: Long): List<TransacaoEntity>
 
     @Query("""
         SELECT * FROM transacoes
@@ -41,7 +41,7 @@ interface TransacaoDao {
         ORDER BY data_hora DESC
     """)
     suspend fun listarPorTipo(
-        contaId: String,
+        contaId: Long,
         tipo: String
     ): List<TransacaoEntity>
 
@@ -51,7 +51,7 @@ interface TransacaoDao {
         AND tipo = :tipo
     """)
     suspend fun somarTransacoes(
-        contaId: String,
+        contaId: Long,
         tipo: String
     ): Long?
 
@@ -61,7 +61,7 @@ interface TransacaoDao {
         t.tipo AS tipo,
         t.valor AS valor,
         t.descricao AS descricao,
-        t.data_hora AS data_hora,
+        t.data_hora AS dataHora,
         c.nome AS categoriaNome,
         c.icone AS categoriaIcone
     FROM transacoes AS t

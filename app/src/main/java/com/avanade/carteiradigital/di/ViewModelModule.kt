@@ -1,6 +1,7 @@
 package com.avanade.carteiradigital.di
 
 import com.avanade.carteiradigital.presentation.viewmodel.CadastroViewModel
+import com.avanade.carteiradigital.presentation.viewmodel.ExtratoViewModel
 import com.avanade.carteiradigital.presentation.viewmodel.HomeViewModel
 import com.avanade.carteiradigital.presentation.viewmodel.LoginViewModel
 import com.avanade.carteiradigital.presentation.viewmodel.SplashViewModel
@@ -16,5 +17,7 @@ val viewModelModule = module {
     viewModelOf(::CadastroViewModel)
 
     viewModelOf(::HomeViewModel)
+
+    viewModelOf(::ExtratoViewModel)
 
 }

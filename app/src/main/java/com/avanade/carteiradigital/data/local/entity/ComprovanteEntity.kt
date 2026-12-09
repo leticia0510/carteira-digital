@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -23,8 +24,15 @@ data class ComprovanteEntity(
     @PrimaryKey
     val id: String,
 
-    val transacao_id: String,
-    val codigo_autenticacao: String,
-    val emitido_em: Long,
-    val url_pdf: String
+    @ColumnInfo(name = "transacao_id")
+    val transacaoId: String,
+
+    @ColumnInfo(name = "codigo_autenticacao")
+    val codigoAutenticacao: String,
+
+    @ColumnInfo(name = "emitido_em")
+    val emitidoEm: Long,
+
+    @ColumnInfo(name = "url_pdf")
+    val urlPdf: String
 )

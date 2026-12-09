@@ -15,7 +15,7 @@ interface AgendamentoDao {
         ORDER BY data_execucao ASC
     """)
     suspend fun listarAgendamentos(
-        contaId: String
+        contaId: Long
     ): List<AgendamentoEntity>
 
     @Query("""

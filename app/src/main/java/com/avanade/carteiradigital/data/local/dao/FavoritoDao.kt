@@ -14,7 +14,7 @@ interface FavoritoDao {
         WHERE conta_id = :contaId
         ORDER BY nome ASC
     """)
-    suspend fun listarFavoritos(contaId: String): List<FavoritoEntity>
+    suspend fun listarFavoritos(contaId: Long): List<FavoritoEntity>
 
     @Query("""
         SELECT * FROM favoritos

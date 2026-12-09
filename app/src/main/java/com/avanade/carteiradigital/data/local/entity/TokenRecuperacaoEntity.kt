@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -21,8 +22,13 @@ data class TokenRecuperacaoEntity(
     @PrimaryKey
     val id: String,
 
-    val usuario_id: String,
+    @ColumnInfo(name = "usuario_id")
+    val usuarioId: Long,
+
     val codigo: String,
-    val expira_em: Long,
+
+    @ColumnInfo(name = "expira_em")
+    val expiraEm: Long,
+
     val utilizado: Boolean = false
 )

@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -30,8 +31,12 @@ data class TransferenciaEntity(
     @PrimaryKey
     val id: String,
 
-    val transacao_id: String,
-    val favorecido_id: String,
+    @ColumnInfo(name = "transacao_id")
+    val transacaoId: String,
+
+    @ColumnInfo(name = "favorecido_id")
+    val favorecidoId: String,
+
     val tipo: String,
     val status: String
 )
