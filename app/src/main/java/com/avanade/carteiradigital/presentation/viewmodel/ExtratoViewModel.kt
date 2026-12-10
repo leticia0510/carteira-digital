@@ -12,8 +12,12 @@ import com.avanade.carteiradigital.presentation.uistate.ExtratoUiState
 import com.avanade.carteiradigital.presentation.uistate.FiltroExtrato
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
@@ -36,6 +40,43 @@ class ExtratoViewModel(
     private val _effect = Channel<ExtratoEffect>()
     val effect = _effect.receiveAsFlow()
 
+    val transacoesFiltradas: StateFlow<List<ExtratoTransacaoUiState>> =
+        uiState
+            .map { estado ->
+
+                estado.transacoes.filter { transacao ->
+
+                    val correspondePesquisa =
+                        transacao.descricao.contains(
+                            estado.pesquisa,
+                            ignoreCase = true
+                        ) ||
+                                transacao.nome.contains(
+                                    estado.pesquisa,
+                                    ignoreCase = true
+                                )
+
+                    val correspondeTipo = when (estado.filtroSelecionado) {
+
+                        FiltroExtrato.TODOS -> true
+
+                        FiltroExtrato.ENTRADAS ->
+                            transacao.tipo.equals("ENTRADA", ignoreCase = true)
+
+                        FiltroExtrato.SAIDAS ->
+                            transacao.tipo.equals("SAIDA", ignoreCase = true) ||
+                                    transacao.tipo.equals("SAÍDA", ignoreCase = true)
+                    }
+
+                    correspondePesquisa && correspondeTipo
+                }
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = emptyList()
+            )
+
     fun onIntent(intent: ExtratoIntent) {
 
         when (intent) {
@@ -46,14 +87,12 @@ class ExtratoViewModel(
                 _uiState.update {
                     it.copy(pesquisa = intent.pesquisa)
                 }
-                aplicarFiltros()
             }
 
             is ExtratoIntent.SelecionarFiltro -> {
                 _uiState.update {
                     it.copy(filtroSelecionado = intent.filtro)
                 }
-                aplicarFiltros()
             }
 
             ExtratoIntent.AbrirConfiguracoes -> {
@@ -124,8 +163,6 @@ class ExtratoViewModel(
                     )
                 }
 
-                aplicarFiltros()
-
             } catch (e: CancellationException) {
                 throw e
 
@@ -140,47 +177,6 @@ class ExtratoViewModel(
             }
         }
     }
-
-    private fun aplicarFiltros() {
-
-        val estado = _uiState.value
-
-        val filtradas = estado.transacoes.filter { transacao ->
-
-            val correspondePesquisa =
-                transacao.descricao.contains(
-                    estado.pesquisa,
-                    ignoreCase = true
-                ) ||
-                        transacao.nome.contains(
-                            estado.pesquisa,
-                            ignoreCase = true
-                        )
-
-            val correspondeTipo = when (estado.filtroSelecionado) {
-
-                FiltroExtrato.TODOS -> true
-
-                FiltroExtrato.ENTRADAS -> {
-                    transacao.tipo.equals("ENTRADA", true)
-                }
-
-                FiltroExtrato.SAIDAS -> {
-                    transacao.tipo.equals("SAIDA", true) ||
-                            transacao.tipo.equals("SAÍDA", true)
-                }
-            }
-
-            correspondePesquisa && correspondeTipo
-        }
-
-        _uiState.update {
-            it.copy(
-                transacoesFiltradas = filtradas
-            )
-        }
-    }
-
     private fun enviarEffect(effect: ExtratoEffect) {
 
         viewModelScope.launch {

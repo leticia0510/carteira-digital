@@ -46,6 +46,7 @@ import com.avanade.carteiradigital.Screen
 import com.avanade.carteiradigital.presentation.component.CardTransacao
 import com.avanade.carteiradigital.presentation.intent.ExtratoEffect
 import com.avanade.carteiradigital.presentation.intent.ExtratoIntent
+import com.avanade.carteiradigital.presentation.uistate.ExtratoTransacaoUiState
 import com.avanade.carteiradigital.presentation.uistate.ExtratoUiState
 import com.avanade.carteiradigital.presentation.uistate.FiltroExtrato
 import com.avanade.carteiradigital.presentation.viewmodel.ExtratoViewModel
@@ -61,8 +62,11 @@ fun ExtratoScreen(
 ) {
 
     val extratoViewModel: ExtratoViewModel = koinViewModel()
-
     val uiState by extratoViewModel.uiState.collectAsStateWithLifecycle()
+
+    val transacoesFiltradas by extratoViewModel
+        .transacoesFiltradas
+        .collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
 
@@ -83,6 +87,7 @@ fun ExtratoScreen(
 
     ExtratoConteudo(
         uiState = uiState,
+        transacoesFiltradas = transacoesFiltradas,
         onIntent = extratoViewModel::onIntent
     )
 }
@@ -90,6 +95,7 @@ fun ExtratoScreen(
 @Composable
 fun ExtratoConteudo(
     uiState: ExtratoUiState,
+    transacoesFiltradas: List<ExtratoTransacaoUiState>,
     onIntent: (ExtratoIntent) -> Unit
 ) {
 
@@ -239,7 +245,7 @@ fun ExtratoConteudo(
                     }
                 }
 
-                uiState.transacoesFiltradas.isEmpty() -> {
+                transacoesFiltradas.isEmpty() -> {
 
                     Text(
                         text = "Nenhuma transação encontrada.",
@@ -252,7 +258,7 @@ fun ExtratoConteudo(
 
                 else -> {
 
-                    uiState.transacoesFiltradas
+                    transacoesFiltradas
                         .groupBy { it.data }
                         .forEach { (data, transacoes) ->
 
@@ -279,7 +285,8 @@ fun ExtratoConteudo(
                                         nomeServico = card.nome,
                                         data = card.data,
                                         hora = card.hora,
-                                        valor = card.valor
+                                        valor = card.valor,
+                                        tipoTransacao = card.tipo
                                     )
                                 }
                             }

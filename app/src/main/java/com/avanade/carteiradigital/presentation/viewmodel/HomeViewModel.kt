@@ -140,7 +140,8 @@ class HomeViewModel(
                         name = transacao.categoriaNome,
                         date = dataFormatada,
                         hour = horaFormatada,
-                        value = transacao.valor
+                        value = transacao.valor,
+                        tipo = transacao.tipo
                     )
                 }
 

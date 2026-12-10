@@ -18,6 +18,7 @@ data class HomeTransacaoUiState(
     val name: String,
     val date: String,
     val hour: String,
-    val value: Double
+    val value: Double,
+    val tipo: String
 
 )

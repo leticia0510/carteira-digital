@@ -220,7 +220,8 @@ fun HomeConteudo(
                         nomeServico = card.name,
                         data = card.date,
                         hora = card.hour,
-                        valor = card.value
+                        valor = card.value,
+                        tipoTransacao = card.tipo
                     )
                 }
             }
@@ -332,9 +333,7 @@ fun BoxSaldo(
     onSaldoClick: () -> Unit
 ) {
 
-    val saldoFormatado = NumberFormat.getCurrencyInstance(
-        Locale("pt", "BR")
-    ).format(saldo)
+    val saldoFormatado = "R$ ${"%.2f".format(saldo).replace(".", ",")}"
 
     Box(
         modifier = Modifier

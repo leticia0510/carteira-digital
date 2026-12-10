@@ -1,9 +1,7 @@
-
 package com.avanade.carteiradigital.presentation.uistate
 
 data class ExtratoUiState(
     val transacoes: List<ExtratoTransacaoUiState> = emptyList(),
-    val transacoesFiltradas: List<ExtratoTransacaoUiState> = emptyList(),
     val pesquisa: String = "",
     val filtroSelecionado: FiltroExtrato = FiltroExtrato.TODOS,
     val isLoading: Boolean = false,
