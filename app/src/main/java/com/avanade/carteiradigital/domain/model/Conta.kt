@@ -5,6 +5,6 @@ data class Conta (
     val usuarioId: Long,
     val agencia: String,
     val numero: String,
-    val saldo: Long,
+    val saldo: Double,
     val status: String
 )

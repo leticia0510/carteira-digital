@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -21,10 +22,14 @@ data class NotificacaoEntity(
     @PrimaryKey
     val id: String,
 
-    val usuario_id: String,
+    @ColumnInfo(name = "usuario_id")
+    val usuarioId: Long,
+
     val titulo: String,
     val mensagem: String,
     val tipo: String,
     val lida: Boolean = false,
-    val criada_em: Long
+
+    @ColumnInfo(name = "criada_em")
+    val criadaEm: Long
 )

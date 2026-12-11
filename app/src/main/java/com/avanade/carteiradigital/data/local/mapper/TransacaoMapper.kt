@@ -9,7 +9,7 @@ fun TransacaoComCategoriaDto.toDomain(): HomeTransacao {
         tipo = tipo,
         valor = valor,
         descricao = descricao,
-        dataHora = data_hora,
+        dataHora = dataHora,
         categoriaNome = categoriaNome ?: descricao,
         categoriaIcone = categoriaIcone ?: ""
     )

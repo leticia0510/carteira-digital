@@ -6,9 +6,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.avanade.carteiradigital.R
 import com.avanade.carteiradigital.data.local.UserSession
+import com.avanade.carteiradigital.domain.model.TipoTransacao
 import com.avanade.carteiradigital.domain.usecase.CarregarHomeUseCase
 import com.avanade.carteiradigital.presentation.intent.HomeEffect
 import com.avanade.carteiradigital.presentation.intent.HomeIntent
+import com.avanade.carteiradigital.presentation.uistate.CardTransacaoUiState
 import com.avanade.carteiradigital.presentation.uistate.HomeTransacaoUiState
 import com.avanade.carteiradigital.presentation.uistate.HomeUiState
 import kotlinx.coroutines.channels.Channel
@@ -19,6 +21,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
@@ -121,27 +126,31 @@ class HomeViewModel(
 
                     Log.d(TAG, "Mapeando transação: ${transacao.descricao}")
 
-                    val data = Date(transacao.dataHora)
+                    val formatterData = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
-                    val dataFormatada = SimpleDateFormat(
-                        "dd/MM/yyyy",
-                        Locale("pt", "BR")
-                    ).format(data)
+                    val formatterHora = DateTimeFormatter.ofPattern("HH:mm")
 
-                    val horaFormatada = SimpleDateFormat(
-                        "HH:mm",
-                        Locale("pt", "BR")
-                    ).format(data)
+                    val dataHora = Instant.ofEpochMilli(transacao.dataHora)
+                        .atZone(ZoneId.systemDefault())
 
-                    HomeTransacaoUiState(
-                        image = R.drawable.transacao,
-                        description = transacao.descricao,
-                        name = transacao.categoriaNome,
-                        date = dataFormatada,
-                        hour = horaFormatada,
-                        value = NumberFormat.getCurrencyInstance(
-                            Locale("pt", "BR")
-                        ).format(transacao.valor / 100.0)
+                    val dataFormatada = dataHora.format(formatterData)
+                    val horaFormatada = dataHora.format(formatterHora)
+
+                    CardTransacaoUiState(
+                        id = transacao.id,
+                        imagem = R.drawable.transacao,
+                        descricao = transacao.descricao,
+                        nome = transacao.categoriaNome,
+                        data = dataFormatada,
+                        hora = horaFormatada,
+                        valor = transacao.valor / 100.0,
+                        tipo = when (transacao.tipo.uppercase()) {
+                            "ENTRADA" -> TipoTransacao.ENTRADA
+                            "SAIDA", "SAÍDA" -> TipoTransacao.SAIDA
+                            else -> throw IllegalArgumentException(
+                                "Tipo de transação inválido: ${transacao.tipo}"
+                            )
+                        }
                     )
                 }
 

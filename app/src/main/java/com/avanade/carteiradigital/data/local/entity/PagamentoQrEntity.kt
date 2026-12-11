@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -23,8 +24,12 @@ data class PagamentoQrEntity(
     @PrimaryKey
     val id: String,
 
-    val transacao_id: String,
-    val payload_qr: String,
+    @ColumnInfo(name = "transacao_id")
+    val transacaoId: String,
+
+    @ColumnInfo(name = "payload_qr")
+    val payloadQr: String,
+
     val recebedor: String,
     val vencimento: Long
 )

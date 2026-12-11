@@ -17,7 +17,7 @@ interface TokenRecuperacaoDao {
         LIMIT 1
     """)
     suspend fun buscarToken(
-        usuarioId: String,
+        usuarioId: Long,
         codigo: String
     ): TokenRecuperacaoEntity?
 

@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.ForeignKey
@@ -23,9 +24,15 @@ data class ConfiguracaoEntity(
     @PrimaryKey
     val id: String,
 
-    val usuario_id: String,
-    val biometria_ativa: Boolean = false,
-    val notificacoes_ativas: Boolean = true,
+    @ColumnInfo(name = "usuario_id")
+    val usuarioId: String,
+
+    @ColumnInfo(name = "biometria_ativa")
+    val biometriaAtiva: Boolean = false,
+
+    @ColumnInfo(name = "notificacoes_ativas")
+    val notificacoesAtivas: Boolean = true,
+
     val idioma: String = "pt-BR",
     val tema: String = "claro"
 )

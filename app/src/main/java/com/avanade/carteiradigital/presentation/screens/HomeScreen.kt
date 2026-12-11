@@ -215,12 +215,13 @@ fun HomeConteudo(
                 uiState.transacoes.forEach { card ->
 
                     CardTransacao(
-                        idImage = card.image,
-                        descricao = card.description,
-                        nomeServico = card.name,
-                        data = card.date,
-                        hora = card.hour,
-                        valor = card.value
+                        idImage = card.imagem,
+                        descricao = card.descricao,
+                        nomeServico = card.nome,
+                        data = card.data,
+                        hora = card.hora,
+                        valor = card.valor,
+                        tipoTransacao = card.tipo
                     )
                 }
             }
@@ -332,9 +333,7 @@ fun BoxSaldo(
     onSaldoClick: () -> Unit
 ) {
 
-    val saldoFormatado = NumberFormat.getCurrencyInstance(
-        Locale("pt", "BR")
-    ).format(saldo)
+    val saldoFormatado = "R$ ${"%.2f".format(saldo).replace(".", ",")}"
 
     Box(
         modifier = Modifier
