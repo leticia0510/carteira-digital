@@ -1,6 +1,6 @@
 package com.avanade.carteiradigital.presentation.intent
 
-import com.avanade.carteiradigital.presentation.uistate.FiltroExtrato
+import com.avanade.carteiradigital.domain.model.FiltroExtrato
 
 sealed interface ExtratoIntent {
 

@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.avanade.carteiradigital.R
+import com.avanade.carteiradigital.domain.model.TipoTransacao
 import com.avanade.carteiradigital.ui.theme.Azul
 import java.text.NumberFormat
 import java.util.Currency
@@ -35,7 +36,7 @@ fun CardTransacao(
     data: String,
     hora: String,
     valor: Double,
-    tipoTransacao: String
+    tipoTransacao: TipoTransacao
 ) {
 
     val valorFormatado = "R$ ${
@@ -45,10 +46,9 @@ fun CardTransacao(
         ).replace(".", ",")
     }"
 
-    val sinal = when (tipoTransacao.uppercase()) {
-        "ENTRADA" -> "+"
-        "SAIDA", "SAÍDA" -> "-"
-        else -> ""
+    val sinal = when (tipoTransacao) {
+        TipoTransacao.ENTRADA -> "+"
+        TipoTransacao.SAIDA -> "-"
     }
 
     Row(

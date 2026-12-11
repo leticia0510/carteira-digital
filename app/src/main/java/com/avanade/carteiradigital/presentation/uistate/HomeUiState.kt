@@ -5,7 +5,7 @@ data class HomeUiState(
     val nomeUsuario: String = "",
     val saldo: Double = 0.0,
     val saldoVisivel: Boolean = true,
-    val transacoes: List<HomeTransacaoUiState> = emptyList(),
+    val transacoes: List<CardTransacaoUiState> = emptyList(),
     val isLoading: Boolean = false,
     val erro: String? = null
 

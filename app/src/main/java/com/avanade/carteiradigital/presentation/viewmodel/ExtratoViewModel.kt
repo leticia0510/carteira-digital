@@ -1,15 +1,15 @@
 package com.avanade.carteiradigital.presentation.viewmodel
 
+import ExtratoUiState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.avanade.carteiradigital.R
 import com.avanade.carteiradigital.data.local.UserSession
+import com.avanade.carteiradigital.domain.model.TipoTransacao
 import com.avanade.carteiradigital.domain.repository.TransacaoRepository
 import com.avanade.carteiradigital.presentation.intent.ExtratoEffect
 import com.avanade.carteiradigital.presentation.intent.ExtratoIntent
-import com.avanade.carteiradigital.presentation.uistate.ExtratoTransacaoUiState
-import com.avanade.carteiradigital.presentation.uistate.ExtratoUiState
-import com.avanade.carteiradigital.presentation.uistate.FiltroExtrato
+import com.avanade.carteiradigital.presentation.uistate.CardTransacaoUiState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,43 +39,6 @@ class ExtratoViewModel(
 
     private val _effect = Channel<ExtratoEffect>()
     val effect = _effect.receiveAsFlow()
-
-    val transacoesFiltradas: StateFlow<List<ExtratoTransacaoUiState>> =
-        uiState
-            .map { estado ->
-
-                estado.transacoes.filter { transacao ->
-
-                    val correspondePesquisa =
-                        transacao.descricao.contains(
-                            estado.pesquisa,
-                            ignoreCase = true
-                        ) ||
-                                transacao.nome.contains(
-                                    estado.pesquisa,
-                                    ignoreCase = true
-                                )
-
-                    val correspondeTipo = when (estado.filtroSelecionado) {
-
-                        FiltroExtrato.TODOS -> true
-
-                        FiltroExtrato.ENTRADAS ->
-                            transacao.tipo.equals("ENTRADA", ignoreCase = true)
-
-                        FiltroExtrato.SAIDAS ->
-                            transacao.tipo.equals("SAIDA", ignoreCase = true) ||
-                                    transacao.tipo.equals("SAÍDA", ignoreCase = true)
-                    }
-
-                    correspondePesquisa && correspondeTipo
-                }
-            }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = emptyList()
-            )
 
     fun onIntent(intent: ExtratoIntent) {
 
@@ -143,7 +106,7 @@ class ExtratoViewModel(
                     val dataFormatada = dataHora.format(formatterData)
                     val horaFormatada = dataHora.format(formatterHora)
 
-                    ExtratoTransacaoUiState(
+                    CardTransacaoUiState(
                         id = transacao.id,
                         imagem = R.drawable.transacao,
                         descricao = transacao.descricao,
@@ -151,7 +114,13 @@ class ExtratoViewModel(
                         data = dataFormatada,
                         hora = horaFormatada,
                         valor = transacao.valor / 100.0,
-                        tipo = transacao.tipo
+                        tipo = when (transacao.tipo.uppercase()) {
+                            "ENTRADA" -> TipoTransacao.ENTRADA
+                            "SAIDA", "SAÍDA" -> TipoTransacao.SAIDA
+                            else -> throw IllegalArgumentException(
+                                "Tipo de transação inválido: ${transacao.tipo}"
+                            )
+                        }
                     )
                 }
 

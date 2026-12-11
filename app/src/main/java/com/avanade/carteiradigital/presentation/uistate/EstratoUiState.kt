@@ -1,26 +1,39 @@
-package com.avanade.carteiradigital.presentation.uistate
+import com.avanade.carteiradigital.domain.model.FiltroExtrato
+import com.avanade.carteiradigital.domain.model.TipoTransacao
+import com.avanade.carteiradigital.presentation.uistate.CardTransacaoUiState
 
 data class ExtratoUiState(
-    val transacoes: List<ExtratoTransacaoUiState> = emptyList(),
+    val transacoes: List<CardTransacaoUiState> = emptyList(),
     val pesquisa: String = "",
     val filtroSelecionado: FiltroExtrato = FiltroExtrato.TODOS,
     val isLoading: Boolean = false,
     val erro: String? = null
-)
+) {
+    val transacoesFiltradas: List<CardTransacaoUiState>
+        get() = transacoes.filter { transacao ->
 
-data class ExtratoTransacaoUiState(
-    val id: String,
-    val imagem: Int,
-    val descricao: String,
-    val nome: String,
-    val data: String,
-    val hora: String,
-    val valor: Double,
-    val tipo: String
-)
+            val correspondePesquisa =
+                transacao.descricao.contains(
+                    pesquisa,
+                    ignoreCase = true
+                ) ||
+                        transacao.nome.contains(
+                            pesquisa,
+                            ignoreCase = true
+                        )
 
-enum class FiltroExtrato {
-    TODOS,
-    ENTRADAS,
-    SAIDAS
+            val correspondeTipo = when (filtroSelecionado) {
+
+                FiltroExtrato.TODOS -> true
+
+                FiltroExtrato.ENTRADAS ->
+                    transacao.tipo == TipoTransacao.ENTRADA
+
+                FiltroExtrato.SAIDAS ->
+                    transacao.tipo == TipoTransacao.SAIDA
+            }
+
+            correspondePesquisa && correspondeTipo
+        }
 }
+

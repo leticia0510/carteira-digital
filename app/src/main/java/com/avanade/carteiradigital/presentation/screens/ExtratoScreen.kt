@@ -1,5 +1,6 @@
 package com.avanade.carteiradigital.presentation.screens
 
+import ExtratoUiState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -43,12 +44,12 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.avanade.carteiradigital.R
 import com.avanade.carteiradigital.Screen
+import com.avanade.carteiradigital.domain.model.FiltroExtrato
+import com.avanade.carteiradigital.domain.model.TipoTransacao
 import com.avanade.carteiradigital.presentation.component.CardTransacao
 import com.avanade.carteiradigital.presentation.intent.ExtratoEffect
 import com.avanade.carteiradigital.presentation.intent.ExtratoIntent
-import com.avanade.carteiradigital.presentation.uistate.ExtratoTransacaoUiState
-import com.avanade.carteiradigital.presentation.uistate.ExtratoUiState
-import com.avanade.carteiradigital.presentation.uistate.FiltroExtrato
+import com.avanade.carteiradigital.presentation.uistate.CardTransacaoUiState
 import com.avanade.carteiradigital.presentation.viewmodel.ExtratoViewModel
 import com.avanade.carteiradigital.ui.theme.Azul
 import com.avanade.carteiradigital.ui.theme.Branco
@@ -63,10 +64,6 @@ fun ExtratoScreen(
 
     val extratoViewModel: ExtratoViewModel = koinViewModel()
     val uiState by extratoViewModel.uiState.collectAsStateWithLifecycle()
-
-    val transacoesFiltradas by extratoViewModel
-        .transacoesFiltradas
-        .collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
 
@@ -87,7 +84,7 @@ fun ExtratoScreen(
 
     ExtratoConteudo(
         uiState = uiState,
-        transacoesFiltradas = transacoesFiltradas,
+        transacoesFiltradas = uiState.transacoesFiltradas,
         onIntent = extratoViewModel::onIntent
     )
 }
@@ -95,7 +92,7 @@ fun ExtratoScreen(
 @Composable
 fun ExtratoConteudo(
     uiState: ExtratoUiState,
-    transacoesFiltradas: List<ExtratoTransacaoUiState>,
+    transacoesFiltradas: List<CardTransacaoUiState>,
     onIntent: (ExtratoIntent) -> Unit
 ) {
 

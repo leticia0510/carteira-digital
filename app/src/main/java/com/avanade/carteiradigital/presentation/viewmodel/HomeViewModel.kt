@@ -6,9 +6,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.avanade.carteiradigital.R
 import com.avanade.carteiradigital.data.local.UserSession
+import com.avanade.carteiradigital.domain.model.TipoTransacao
 import com.avanade.carteiradigital.domain.usecase.CarregarHomeUseCase
 import com.avanade.carteiradigital.presentation.intent.HomeEffect
 import com.avanade.carteiradigital.presentation.intent.HomeIntent
+import com.avanade.carteiradigital.presentation.uistate.CardTransacaoUiState
 import com.avanade.carteiradigital.presentation.uistate.HomeTransacaoUiState
 import com.avanade.carteiradigital.presentation.uistate.HomeUiState
 import kotlinx.coroutines.channels.Channel
@@ -134,14 +136,21 @@ class HomeViewModel(
                     val dataFormatada = dataHora.format(formatterData)
                     val horaFormatada = dataHora.format(formatterHora)
 
-                    HomeTransacaoUiState(
-                        image = R.drawable.transacao,
-                        description = transacao.descricao,
-                        name = transacao.categoriaNome,
-                        date = dataFormatada,
-                        hour = horaFormatada,
-                        value = transacao.valor,
-                        tipo = transacao.tipo
+                    CardTransacaoUiState(
+                        id = transacao.id,
+                        imagem = R.drawable.transacao,
+                        descricao = transacao.descricao,
+                        nome = transacao.categoriaNome,
+                        data = dataFormatada,
+                        hora = horaFormatada,
+                        valor = transacao.valor / 100.0,
+                        tipo = when (transacao.tipo.uppercase()) {
+                            "ENTRADA" -> TipoTransacao.ENTRADA
+                            "SAIDA", "SAÍDA" -> TipoTransacao.SAIDA
+                            else -> throw IllegalArgumentException(
+                                "Tipo de transação inválido: ${transacao.tipo}"
+                            )
+                        }
                     )
                 }
 
