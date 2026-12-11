@@ -75,6 +75,11 @@ jobs:
     needs: build
 
     steps:
+      - name: Verify Java and Gradle
+        run: |
+          java -version
+          ./gradlew --version
+
       - name: Checkout code
         uses: actions/checkout@v4
 
