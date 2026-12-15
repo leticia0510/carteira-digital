@@ -75,7 +75,6 @@ jobs:
     needs: build
 
     steps:
-
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -84,6 +83,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
 
       - name: Verify Java and Gradle
         run: |
