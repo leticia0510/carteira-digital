@@ -140,6 +140,7 @@ fun LoginScreen(
                 modifier = Modifier,
                 placeholder = stringResource(id = R.string.senha),
                 texto = uiState.senha,
+                isPassword = true,
                 onValueChange = {
                     loginViewModel.onIntent(
                         LoginIntent.SenhaChanged(it)

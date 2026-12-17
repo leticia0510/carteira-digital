@@ -29,6 +29,7 @@ import com.avanade.carteiradigital.presentation.screens.PagamentoQrCodeScreen
 import com.avanade.carteiradigital.presentation.screens.PerfilConfiguracaoScreen
 import com.avanade.carteiradigital.presentation.screens.RecuperarSenhaScreen
 import com.avanade.carteiradigital.presentation.screens.SplashScreen
+import com.avanade.carteiradigital.presentation.screens.TrasferenciaScreen
 import kotlinx.serialization.Serializable
 import kotlin.collections.forEach
 
@@ -55,6 +56,9 @@ sealed class Screen{
 
     @Serializable
     object Extrato : Screen()
+
+    @Serializable
+    object Transferancia : Screen()
 
     @Serializable
     object RecuperarSenha : Screen()
@@ -126,6 +130,10 @@ fun AppNavigation() {
 
             composable<Screen.Extrato> {
                 ExtratoScreen(navController)
+            }
+
+            composable<Screen.Transferancia> {
+                TrasferenciaScreen()
             }
 
             composable<Screen.RecuperarSenha> {

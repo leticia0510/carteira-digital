@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.avanade.carteiradigital.R
 import com.avanade.carteiradigital.data.local.UserSession
 import com.avanade.carteiradigital.domain.model.TipoTransacao
+import com.avanade.carteiradigital.domain.repository.ContaRepository
 import com.avanade.carteiradigital.domain.repository.TransacaoRepository
 import com.avanade.carteiradigital.presentation.intent.ExtratoEffect
 import com.avanade.carteiradigital.presentation.intent.ExtratoIntent
@@ -31,6 +32,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 class ExtratoViewModel(
     private val transacaoRepository: TransacaoRepository,
+    private val contaRepository: ContaRepository,
     private val userSession: UserSession
 ) : ViewModel() {
 
@@ -85,10 +87,18 @@ class ExtratoViewModel(
                     )
                 }
 
-                val contaId = userSession.buscarUsuarioId()
+                val usuarioId = userSession.buscarUsuarioId()
                     ?: throw IllegalStateException(
-                        "Conta não encontrada na sessão"
+                        "Usuário não encontrado na sessão"
                     )
+
+                val conta = contaRepository.buscarContaPorUsuario(
+                    usuarioId
+                ) ?: throw IllegalStateException(
+                    "Conta não encontrada"
+                )
+
+                val contaId = conta.id
 
                 val resultado = transacaoRepository.listarTransacoes(
                     contaId = contaId
