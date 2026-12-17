@@ -11,9 +11,4 @@ val networkModule = module {
         RetrofitClient.transacaoApi
     }
 
-    single<TransacaoRepository> {
-        TransacaoRepositoryImpl(
-            transacaoApi = get()
-        )
-    }
 }
