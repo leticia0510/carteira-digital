@@ -226,6 +226,7 @@ fun CadastroUsuario(
         modifier = Modifier,
         placeholder = stringResource(R.string.minimo_8_caracteres),
         texto = uiState.senha,
+        isPassword = true,
         onValueChange = {
             onIntent(CadastroIntent.SenhaChanged(it))
         }

@@ -1,6 +1,7 @@
 package com.avanade.carteiradigital
 
 import com.avanade.carteiradigital.di.databaseModule
+import com.avanade.carteiradigital.di.networkModule
 import com.avanade.carteiradigital.di.repositoryModule
 import com.avanade.carteiradigital.di.useCaseModule
 import com.avanade.carteiradigital.di.viewModelModule
@@ -22,6 +23,7 @@ class CarteiraDigitalApplication : android.app.Application() {
             androidContext(this@CarteiraDigitalApplication)
             modules(
                 databaseModule,
+                networkModule,
                 repositoryModule,
                 useCaseModule,
                 viewModelModule

@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.avanade.carteiradigital.R
@@ -27,6 +29,7 @@ fun InputPadrao(
     placeholder: String,
     modifier: Modifier,
     texto: String,
+    isPassword: Boolean = false,
     onValueChange: (String) -> Unit
 ) {
     Column(
@@ -41,6 +44,7 @@ fun InputPadrao(
             value = texto,
             onValueChange = onValueChange,
             placeholder = { Text(text = placeholder) },
+            visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
             modifier = Modifier
                 .fillMaxSize()
                 .border(

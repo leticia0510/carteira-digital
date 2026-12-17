@@ -4,7 +4,6 @@ import ExtratoUiState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,14 +46,13 @@ import com.avanade.carteiradigital.Screen
 import com.avanade.carteiradigital.domain.model.FiltroExtrato
 import com.avanade.carteiradigital.domain.model.TipoTransacao
 import com.avanade.carteiradigital.presentation.component.CardTransacao
+import com.avanade.carteiradigital.presentation.component.FiltroItem
 import com.avanade.carteiradigital.presentation.intent.ExtratoEffect
 import com.avanade.carteiradigital.presentation.intent.ExtratoIntent
 import com.avanade.carteiradigital.presentation.uistate.CardTransacaoUiState
 import com.avanade.carteiradigital.presentation.viewmodel.ExtratoViewModel
-import com.avanade.carteiradigital.ui.theme.Azul
 import com.avanade.carteiradigital.ui.theme.Branco
 import com.avanade.carteiradigital.ui.theme.CinzaAzulado
-import com.avanade.carteiradigital.ui.theme.Preto
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -408,56 +406,6 @@ fun BotaoDetalhe(
                         id = R.dimen.icon_size_semi_large
                     )
                 )
-        )
-    }
-}
-
-@Composable
-fun FiltroItem(
-    texto: String,
-    selecionado: Boolean,
-    onClick: () -> Unit
-) {
-
-    Box(
-        modifier = Modifier
-            .border(
-                width = dimensionResource(
-                    id = R.dimen.spacing_tiny
-                ),
-                color = CinzaAzulado,
-                shape = RoundedCornerShape(
-                    dimensionResource(
-                        id = R.dimen.spacing_large
-                    )
-                )
-            )
-            .background(
-                if (selecionado) Preto else CinzaAzulado,
-                shape = RoundedCornerShape(
-                    dimensionResource(
-                        id = R.dimen.spacing_large
-                    )
-                )
-            )
-            .clickable(onClick = onClick)
-            .padding(
-                horizontal = dimensionResource(
-                    id = R.dimen.spacing_large
-                ),
-                vertical = dimensionResource(
-                    id = R.dimen.spacing_medium
-                )
-            )
-    ) {
-
-        Text(
-            text = texto,
-            textAlign = TextAlign.Center,
-            fontSize = dimensionResource(
-                id = R.dimen.text_size_medium
-            ).value.sp,
-            color = if (selecionado) Branco else Preto
         )
     }
 }
