@@ -79,7 +79,7 @@ fun HomeScreen(
                 }
 
                 HomeEffect.NavigateToTransacoes -> {
-                    navController.navigate(Screen.PagamentoQrCode)
+                    navController.navigate(Screen.Extrato)
                 }
             }
         }

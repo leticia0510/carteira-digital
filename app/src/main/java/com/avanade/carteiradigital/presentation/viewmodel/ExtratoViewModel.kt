@@ -113,7 +113,7 @@ class ExtratoViewModel(
                         nome = transacao.categoriaNome,
                         data = dataFormatada,
                         hora = horaFormatada,
-                        valor = transacao.valor / 100.0,
+                        valor = transacao.valor,
                         tipo = when (transacao.tipo.uppercase()) {
                             "ENTRADA" -> TipoTransacao.ENTRADA
                             "SAIDA", "SAÍDA" -> TipoTransacao.SAIDA
